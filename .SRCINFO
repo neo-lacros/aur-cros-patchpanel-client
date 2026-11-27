@@ -1,0 +1,31 @@
+pkgbase = cros-patchpanel-client
+	pkgdesc = ChromiumOS patchpanel D-Bus client library (libpatchpanel-client)
+	pkgver = 0.0.1
+	pkgrel = 1
+	url = https://chromium.googlesource.com/chromiumos/platform2/+/HEAD/patchpanel/dbus
+	arch = x86_64
+	license = BSD-3-Clause
+	makedepends = clang
+	makedepends = compiler-rt
+	makedepends = cros-common-mk
+	makedepends = cros-dbus-bindings
+	makedepends = git
+	makedepends = gn
+	makedepends = lld
+	makedepends = llvm
+	makedepends = ninja
+	makedepends = pkgconf
+	makedepends = python
+	depends = cros-dbus-client-headers
+	depends = cros-libbrillo
+	depends = cros-libchrome
+	depends = cros-libnet-base
+	depends = cros-system-api
+	depends = gcc-libs
+	depends = glibc
+	depends = protobuf
+	options = !lto
+	source = platform2::git+https://chromium.googlesource.com/chromiumos/platform2.git#branch=main
+	sha256sums = SKIP
+
+pkgname = cros-patchpanel-client
