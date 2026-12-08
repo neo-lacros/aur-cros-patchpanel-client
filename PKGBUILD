@@ -8,7 +8,7 @@ arch=('x86_64')
 url='https://chromium.googlesource.com/chromiumos/platform2/+/HEAD/patchpanel/dbus'
 license=('BSD-3-Clause')
 depends=('cros-dbus-client-headers' 'cros-libbrillo' 'cros-libchrome' 'cros-libnet-base' 'cros-system-api' 'gcc-libs' 'glibc' 'protobuf')
-makedepends=('clang' 'compiler-rt' 'cros-common-mk' 'cros-dbus-bindings' 'git' 'gn' 'lld' 'llvm' 'ninja' 'pkgconf' 'python')
+makedepends=('clang' 'compiler-rt' 'cros-common-mk' 'cros-dbus-bindings' 'git' 'gn' 'lld' 'llvm' 'ninja' 'pkgconf' 'python' 'cros-protofiles' )
 options=('!lto')
 
 _local_src_dir=""
@@ -71,6 +71,8 @@ build() {
   export CXX=clang++
   export AR=llvm-ar
   export PKG_CONFIG_IGNORE_CONFLICTS=1
+  # libc++ no longer includes <cstring>/<cstdint> transitively.
+  export CXXFLAGS="${CXXFLAGS:-} -include cstring -include cstdint"
 
   rm -rf "${srcdir}/out"
   platform2-arch-build \
