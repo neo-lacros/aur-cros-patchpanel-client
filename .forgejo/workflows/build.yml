@@ -33,10 +33,10 @@ jobs:
           fi
           # The registry may still be empty while the first package is being
           # bootstrapped; in that case drop the section again and sync without it.
-          if ! pacman -Syu --noconfirm --overwrite '/usr/lib/libcrypto.so.4,/usr/lib/libssl.so.4'; then
+          if ! pacman -Sy --noconfirm; then
             echo "neo-lacros sync failed; retrying without the registry repo"
             sed -i '/\[neo-lacros\]/,+2d' /etc/pacman.conf
-            pacman -Syu --noconfirm --overwrite '/usr/lib/libcrypto.so.4,/usr/lib/libssl.so.4'
+            pacman -Sy --noconfirm
           fi
 
       - name: Build Arch Package
@@ -52,10 +52,10 @@ jobs:
             install -Dm644 "$x" "/usr/share/dbus-1/interfaces/$x"
             echo "installed interface $x"
           done
-          # Install dependencies first (no extract/prepare/build) so later steps
-          # can patch tools that makepkg just pulled in without pre-running prepare().
+          # Install dependencies first (no build) so later steps can patch tools
+          # that makepkg just pulled in.
           for attempt in 1 2 3; do
-            if sudo -u builder makepkg --syncdeps --nobuild --noextract --noconfirm --nocheck; then break; fi
+            if sudo -u builder makepkg --syncdeps --nobuild --noconfirm --nocheck; then break; fi
             echo "dep install attempt $attempt failed; re-syncing package databases"
             pacman -Syy --noconfirm || true
             sleep 15
@@ -81,7 +81,7 @@ jobs:
           # re-sync and retry instead of failing the whole job.
           ok=0
           for attempt in 1 2 3; do
-            if sudo -u builder makepkg -s -C -f --noconfirm; then ok=1; break; fi
+            if sudo -u builder makepkg -s -f --noconfirm; then ok=1; break; fi
             echo "build attempt $attempt failed; re-syncing package databases"
             pacman -Syy --noconfirm || true
             sleep 15
